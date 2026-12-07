@@ -26,5 +26,16 @@ class InventoryTests(unittest.TestCase):
             self.inventory.remove("DEMO-001", -1)
 
 
+    def test_add_negative_quantity(self):
+        self.inventory.add("DEMO-001", 10)
+        with self.assertRaises(ValueError):
+            self.inventory.add("DEMO-001", -5)
+        self.assertEqual(self.inventory.available("DEMO-001"), 10)
+
+    def test_add_zero_quantity(self):
+        with self.assertRaises(ValueError):
+            self.inventory.add("DEMO-001", 0)
+        self.assertEqual(self.inventory.available("DEMO-001"), 0)
+
 if __name__ == "__main__":
     unittest.main()
