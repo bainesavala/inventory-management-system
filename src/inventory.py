@@ -3,8 +3,11 @@ class Inventory:
         self.stock = {}
 
     def add(self, sku, quantity):
+        if quantity <= 0:
+            raise ValueError("Quantity must be positive")
         self.stock[sku] = self.stock.get(sku, 0) + quantity
         return self.stock[sku]
+
 
     def remove(self, sku, quantity):
         if quantity <= 0:
